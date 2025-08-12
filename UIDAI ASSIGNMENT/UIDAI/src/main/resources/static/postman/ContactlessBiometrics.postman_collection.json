@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Contactless Biometrics API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Session",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-KEY", "value": "dev-secret-api-key" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "http://localhost:8080/sessions", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["sessions"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"b84fc3f1-3d7d-4a52-9f7a-3a2b4f3f7f9d\",\n  \"deviceId\": \"DEVICE-123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Session",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "X-API-KEY", "value": "dev-secret-api-key" } ],
+        "url": { "raw": "http://localhost:8080/sessions/{{sessionId}}", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["sessions", "{{sessionId}}"] }
+      }
+    },
+    {
+      "name": "Create Capture",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-KEY", "value": "dev-secret-api-key" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "http://localhost:8080/captures", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["captures"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sessionId\": \"{{sessionId}}\",\n  \"fingerPosition\": \"THUMB_LEFT\",\n  \"blurScore\": 0.12,\n  \"brightnessLevel\": \"PERFECT\",\n  \"focusLocked\": true,\n  \"livenessDetected\": true,\n  \"imageUrl\": \"https://example.com/img1.png\",\n  \"capturedAt\": \"2024-01-01T10:00:00Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Capture",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "X-API-KEY", "value": "dev-secret-api-key" } ],
+        "url": { "raw": "http://localhost:8080/captures/{{captureId}}", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["captures", "{{captureId}}"] }
+      }
+    },
+    {
+      "name": "Captures by Session",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "X-API-KEY", "value": "dev-secret-api-key" } ],
+        "url": { "raw": "http://localhost:8080/captures/session/{{sessionId}}", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["captures", "session", "{{sessionId}}"] }
+      }
+    },
+    {
+      "name": "Captures by User",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "X-API-KEY", "value": "dev-secret-api-key" } ],
+        "url": { "raw": "http://localhost:8080/captures/user/{{userId}}", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["captures", "user", "{{userId}}"] }
+      }
+    },
+    {
+      "name": "Session Report",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "X-API-KEY", "value": "dev-secret-api-key" } ],
+        "url": { "raw": "http://localhost:8080/reports/session/{{sessionId}}", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["reports", "session", "{{sessionId}}"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "sessionId", "value": "" },
+    { "key": "captureId", "value": "" },
+    { "key": "userId", "value": "" }
+  ]
+}
+
+
